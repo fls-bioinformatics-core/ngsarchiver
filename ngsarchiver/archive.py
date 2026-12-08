@@ -1813,6 +1813,7 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
     # These will be excluded from the archive dir
     unreadable = list(d.unreadable_files)
     special = list(d.special_files)
+    exclude_from_archive = []
     if unreadable or special:
         logger.warning(f"Excluding {len(unreadable)+len(special)} "
                        f"unarchiveable objects from the archive")
