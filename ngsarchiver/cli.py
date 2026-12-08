@@ -212,8 +212,8 @@ def main(argv=None):
                                 "check MD5 sums)")
     parser_compare.add_argument('--exclude-special',
                                 action='store_true',
-                                help="excludes special files (e.g. sockets) "
-                                "from the comparison")
+                                help="excludes special files (e.g. sockets, "
+                                "pipes etc) from the comparison")
     parser_compare.add_argument('dir1',
                                 help="path to first directory")
     parser_compare.add_argument('dir2',
