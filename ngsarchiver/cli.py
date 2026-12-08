@@ -108,9 +108,9 @@ def main(argv=None):
                                 help="check for and warn about potential "
                                 "issues; don't perform archiving")
     parser_archive.add_argument('--force',action='store_true',
-                                help="ignore issues with links, UIDS and/or "
-                                "archive volume sizes and perform archiving "
-                                "anyway")
+                                help="ignore issues with links, UIDS, "
+                                "special files and/or archive volume sizes "
+                                "and perform archiving anyway")
 
     # 'copy' command
     parser_copy = s.add_parser('copy',
