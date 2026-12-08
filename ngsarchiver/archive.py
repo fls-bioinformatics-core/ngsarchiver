@@ -1813,6 +1813,7 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
     # These will be excluded from the archive dir
     unreadable = list(d.unreadable_files)
     special = list(d.special_files)
+    exclude_from_archive = []
     if unreadable or special:
         logger.warning(f"Excluding {len(unreadable)+len(special)} "
                        f"unarchiveable objects from the archive")
@@ -1824,6 +1825,7 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
                 fp.write("%s\n" % Path(f).relative_to(d.path))
         logger.warning("Wrote list of excluded objects to '%s'" %
                        excluded)
+        exclude_from_archive = unreadable + special
     # Make archive
     if not sub_dirs:
         # Put all content into a single archive
@@ -1832,14 +1834,14 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
             a = make_archive_tgz(archive_basename,
                                  d.path,
                                  base_dir=d.basename,
-                                 exclude_files=unreadable,
+                                 exclude_files=exclude_from_archive,
                                  compresslevel=compresslevel)
             archive_metadata['subarchives'].append(os.path.basename(str(a)))
         else:
             a = make_archive_multitgz(archive_basename,
                                       d.path,
                                       base_dir=d.basename,
-                                      exclude_files=unreadable,
+                                      exclude_files=exclude_from_archive,
                                       size=volume_size,
                                       compresslevel=compresslevel)
             for a_ in a:
@@ -1856,7 +1858,7 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
                 a = make_archive_tgz(archive_basename,
                                      dd.path,
                                      base_dir=prefix,
-                                     exclude_files=unreadable,
+                                     exclude_files=exclude_from_archive,
                                      compresslevel=compresslevel)
                 archive_metadata['subarchives'].append(
                     os.path.basename(str(a)))
@@ -1864,7 +1866,7 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
                 a = make_archive_multitgz(archive_basename,
                                           dd.path,
                                           base_dir=prefix,
-                                          exclude_files=unreadable,
+                                          exclude_files=exclude_from_archive,
                                           size=volume_size,
                                           compresslevel=compresslevel)
                 for a_ in a:
@@ -1876,8 +1878,8 @@ def make_archive_dir(d,out_dir=None,sub_dirs=None,
             misc_file_list = []
             for o in misc_objects:
                 o = os.path.join(d.path,o)
-                if o in unreadable:
-                    # Skip unreadable files etc
+                if o in exclude_from_archive:
+                    # Skip excluded files (e.g. unreadable, special etc)
                     continue
                 misc_file_list.append(o)
                 if os.path.isdir(o):
