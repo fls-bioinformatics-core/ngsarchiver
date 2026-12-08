@@ -2,6 +2,19 @@ Version History and Changes
 ===========================
 
 ---------------------------
+Version 1.12.1 (2026-12-08)
+---------------------------
+
+* Bug fix for ``archive`` command to correctly exclude
+  special files (e.g. sockets, pipes) when the ``--force``
+  option is specified; previously special files were
+  still being included in archives (PR #86)
+* Bug fix for ``compare`` command when handling special
+  files, to use file existence rather than checksumming as
+  the test; previously attempting to checksum special files
+  could cause the archiver to hang indefinitely (PR #87)
+
+---------------------------
 Version 1.12.0 (2026-03-16)
 ---------------------------
 
