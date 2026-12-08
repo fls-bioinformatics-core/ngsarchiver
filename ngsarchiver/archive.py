@@ -806,8 +806,14 @@ class Directory:
                     break
             if ignore:
                 continue
-            # Exclude special files
-            if exclude_special_files and Path(o).is_special_file():
+            # Handle special files
+            if Path(o).is_special_file():
+                if not exclude_special_files:
+                    # Check for existence in copy
+                    if not os.path.lexists(os.path.join(d, rel_path)):
+                        print("%s: missing from copy" % o)
+                        return False
+                # Exclude from further checks
                 continue
             # Compare with target
             o_ = os.path.join(d, rel_path)
